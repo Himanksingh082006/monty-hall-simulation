@@ -13,7 +13,22 @@ while num_trial < 100000:
         stay_wins += 1
     elif choice_for_switch == car_door:
         switch_wins += 1
+
+switch_prob = (switch_wins/num_trial)*100
+stay_prob = (stay_wins/num_trial)*100
+    
+strategies = ['Switch', 'Stay']
+probabilities = [switch_prob, stay_prob]
+colors = ['green', 'red']
+
+plt.bar(strategies, probabilities, color=colors, width=0.5)
+
+plt.title("Monty Hall Problem: Switch vs Stay")
+plt.ylabel("Win Probability (%)")
+plt.ylim(0, 100)
+
+plt.show()
     
 
-print(f"Probability that player wins if he switches to another door: {(switch_wins/num_trial)*100}")
-print(f"Probability that player wins if he stays with the same door: {(stay_wins/num_trial)*100}")
+print(f"Probability that player wins if he switches to another door: {switch_prob}")
+print(f"Probability that player wins if he stays with the same door: {stay_prob}")
